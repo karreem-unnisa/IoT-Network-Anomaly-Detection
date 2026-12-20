@@ -1,0 +1,33 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+
+# Dataset files
+data/raw/
+data/processed/
+*.csv
+
+# Temporary files
+check_model.py
+test_prediction.py
+create_test_data.py
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
