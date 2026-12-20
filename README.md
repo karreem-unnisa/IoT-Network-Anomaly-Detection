@@ -2,7 +2,7 @@
 
 A machine learning-based network intrusion detection system that classifies network traffic as **BENIGN** or **ATTACK** using a Random Forest classifier trained on the CIC-IDS2017 dataset.
 
-The project combines network traffic preprocessing, feature analysis, model evaluation and an interactive Streamlit dashboard for intrusion detection.
+The project combines network traffic preprocessing, feature analysis, model evaluation, and an interactive Streamlit dashboard for intrusion detection.
 
 ## Project Overview
 
@@ -13,10 +13,10 @@ The model uses 78 network traffic features to identify suspicious activity. A co
 ## Key Features
 
 - Network traffic preprocessing and data cleaning.
-- Handling missing values, infinite values and invalid negative measurements.
+- Handling missing values, infinite values, and invalid negative measurements.
 - Duplicate and conflicting feature-vector analysis.
 - Binary classification using Random Forest.
-- Capture-based training, validation and testing.
+- Capture-based training, validation, and testing.
 - Decision threshold analysis.
 - Feature importance analysis.
 - Interactive Streamlit dashboard.
@@ -81,8 +81,6 @@ The final modelling dataset contained 78 features and a binary target:
 
 The model was trained using a stratified sample of 500,000 records.
 
-Key configuration:
-
 | Parameter | Value |
 |---|---:|
 | Number of estimators | 200 |
@@ -96,9 +94,9 @@ Key configuration:
 
 To examine generalization across different capture files:
 
-- Training data: Six CIC-IDS2017 capture files.
-- Validation data: Tuesday capture.
-- Held-out test data: Wednesday capture.
+- **Training data:** Six CIC-IDS2017 capture files.
+- **Validation data:** Tuesday capture.
+- **Held-out test data:** Wednesday capture.
 
 The decision threshold was selected using the validation capture, with emphasis on attack recall.
 
@@ -146,7 +144,7 @@ The leading features identified by the trained Random Forest include:
 9. Init_Win_bytes_backward
 10. Max Packet Length
 
-These scores represent impurity-based feature importance and indicate how the model uses the available traffic features.
+These scores represent impurity-based feature importance and indicate how the model uses the available traffic features. They should not be interpreted as causal relationships.
 
 ## Interactive Dashboard
 
@@ -177,37 +175,36 @@ The attack-category analysis uses original dataset labels when available. The de
 ```text
 IoT-Network-Anomaly-Detection/
 │
-├── data/
-│   ├── raw/
-│   └── processed/
-│
 ├── models/
 │   ├── random_forest_model.pkl
 │   └── model_config.pkl
 │
+├── notebooks/
+│   └── 01_data_preprocessing.ipynb
+│
 ├── app.py
 ├── evaluation.py
 ├── predict.py
-├── test_prediction.py
-├── create_test_data.py
-├── check_model.py
-├── test_traffic.csv
-└── README.md
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
+
+The raw and processed datasets are excluded from version control and must be obtained separately.
 
 ## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone [<YOUR_GITHUB_REPOSITORY_URL>](https://github.com/karreem-unnisa/IoT-Network-Anomaly-Detection)
+git clone https://github.com/karreem-unnisa/IoT-Network-Anomaly-Detection.git
 cd IoT-Network-Anomaly-Detection
 ```
 
 ### 2. Install dependencies
 
 ```bash
-pip install pandas numpy scikit-learn streamlit plotly joblib
+python -m pip install -r requirements.txt
 ```
 
 ### 3. Run the dashboard
@@ -216,7 +213,7 @@ pip install pandas numpy scikit-learn streamlit plotly joblib
 python -m streamlit run app.py
 ```
 
-Open:
+Open the local dashboard at:
 
 ```text
 http://localhost:8501
