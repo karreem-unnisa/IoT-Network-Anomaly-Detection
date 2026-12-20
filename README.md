@@ -200,7 +200,7 @@ IoT-Network-Anomaly-Detection/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone [<YOUR_GITHUB_REPOSITORY_URL>](https://github.com/karreem-unnisa/IoT-Network-Anomaly-Detection)
 cd IoT-Network-Anomaly-Detection
 ```
 
